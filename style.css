@@ -1,0 +1,333 @@
+/* ===================================================================== */
+/* SWISS-BRUTALIST × PERSONA 3 (#F8F0E5 & #082052 — NO ORANGE)           */
+/* ===================================================================== */
+:root {
+    --bg-primary: #F8F0E5;      /* Krem utama */
+    --bg-secondary: #EFE5D6;    /* Krem sedikit lebih gelap */
+    --bg-elevated: #FCF8F2;     /* Krem terang untuk panel/kartu */
+    --ink-primary: #082052;     /* Biru tua (navy) utama */
+    --ink-secondary: #2F4572;   /* Biru turunan untuk teks sekunder */
+    --ink-muted: #677797;       /* Biru pudar untuk label metadata */
+    --border-hairline: rgba(8, 32, 82, 0.2);
+    --accent-orange: #1D56C9;   /* Nama dipertahankan untuk HTML lama; nilainya BIRU */
+    --accent-p3: #082052;       /* Navy utama sebagai aksen struktural P3 */
+    --accent-cyan: #1D56C9;     /* Biru efek sapuan diagonal */
+    --accent-signal: #1D56C9;   /* Sinyal siang selaras dengan #082052 */
+    --canvas-grid: rgba(8, 32, 82, 0.15);
+    --canvas-node: #082052;
+    --shadow-hardware: 0 2px 0 #082052;
+}
+
+/* 15:00 - 17:59: AFTER SCHOOL (krem hangat + biru indigo) */
+html.time-dusk {
+    --bg-primary: #F3E6D3;
+    --bg-secondary: #E8D7BF;
+    --bg-elevated: #FAF1E4;
+    --accent-orange: #164299;
+    --accent-signal: #164299;
+    --accent-cyan: #164299;
+    --canvas-grid: rgba(8, 32, 82, 0.16);
+}
+
+/* MODE MALAM DASAR (#082052 & #F8F0E5 + aksen cyan biru) */
+html.night-mode {
+    --bg-primary: #082052;
+    --bg-secondary: #05163B;
+    --bg-elevated: #0E2B66;
+    --ink-primary: #F8F0E5;
+    --ink-secondary: #C7C2BA;
+    --ink-muted: #8493B0;
+    --border-hairline: rgba(248, 240, 229, 0.2);
+    --accent-orange: #00C2FF;
+    --accent-p3: #00C2FF;
+    --accent-cyan: #00C2FF;
+    --accent-signal: #00C2FF;
+    --canvas-grid: rgba(248, 240, 229, 0.14);
+    --canvas-node: #00C2FF;
+    --shadow-hardware: 0 2px 0 #030D24;
+}
+
+/* 00:00 - 00:59: DARK HOUR (navy pekat + aksen biru cyan & sinyal hijau fosfor P3) */
+html.time-dark-hour {
+    --bg-primary: #051433;
+    --bg-secondary: #030D24;
+    --bg-elevated: #0A2252;
+    --ink-primary: #F8F0E5;
+    --accent-orange: #00C2FF;
+    --accent-p3: #00E676;
+    --accent-cyan: #00FF9D;
+    --accent-signal: #00E676;
+    --canvas-grid: rgba(0, 230, 118, 0.16);
+    --canvas-node: #00E676;
+}
+
+/* Scanline tipis khusus saat Dark Hour aktif */
+html.time-dark-hour body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 230, 118, 0.03) 4px
+    );
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+    background-color: var(--accent-orange);
+    color: var(--bg-primary);
+}
+
+/* Architectural Hairline Utilities */
+.hairline-b { border-bottom: 1px solid var(--border-hairline); }
+.hairline-t { border-top: 1px solid var(--border-hairline); }
+.hairline-l { border-left: 1px solid var(--border-hairline); }
+.hairline-r { border-right: 1px solid var(--border-hairline); }
+.hairline-all { border: 1px solid var(--border-hairline); }
+
+.surface-primary { background-color: var(--bg-primary); }
+.surface-secondary { background-color: var(--bg-secondary); }
+.surface-elevated { background-color: var(--bg-elevated); }
+.text-ink { color: var(--ink-primary); }
+.text-ink-sec { color: var(--ink-secondary); }
+.text-ink-muted { color: var(--ink-muted); }
+.text-orange { color: var(--accent-orange); }
+.hover\:text-orange:hover { color: var(--accent-orange); }
+.text-signal { color: var(--accent-signal); }
+.text-p3 { color: var(--accent-p3); }
+
+/* Tactile Hardware Keycap Button + Diagonal Slash P3 */
+.hw-btn {
+    position: relative;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    background-color: var(--bg-elevated);
+    color: var(--ink-primary);
+    border: 1px solid var(--ink-primary);
+    box-shadow: var(--shadow-hardware);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hw-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, var(--accent-cyan) 50%, transparent 80%);
+    opacity: 0.22;
+    transform: translateX(-130%) skewX(-20deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.hw-btn:hover {
+    background-color: var(--bg-secondary);
+}
+
+.hw-btn:hover::before {
+    transform: translateX(130%) skewX(-20deg);
+}
+
+.hw-btn:active,
+.hw-btn.is-pressed {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 transparent;
+}
+
+.hw-btn.is-active {
+    background-color: var(--accent-orange);
+    color: var(--bg-primary);
+    border-color: var(--ink-primary);
+}
+
+html.night-mode .hw-btn {
+    border-color: var(--border-hairline);
+}
+
+html.night-mode .hw-btn.is-active {
+    background-color: var(--accent-orange);
+    color: var(--bg-primary);
+    border-color: var(--accent-orange);
+}
+
+/* Potongan sudut tajam ala UI P3 */
+.p3-chamfer {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+/* Hardware LED Indicator */
+.hw-led {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: var(--ink-muted);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hw-led.on-orange {
+    background-color: var(--accent-orange);
+    box-shadow: 0 0 8px var(--accent-orange);
+}
+
+.hw-led.on-signal {
+    background-color: var(--accent-signal);
+    box-shadow: 0 0 8px var(--accent-signal);
+}
+
+/* Hero Display Typography */
+.hero-headline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-size: clamp(2.25rem, 7.6vw, 6.25rem);
+}
+
+/* Custom Hardware Linear Fader / Slider Track */
+.tactile-slider {
+    position: relative;
+    height: 36px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-hairline);
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+.tactile-slider-ticks {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--border-hairline) 0px,
+        var(--border-hairline) 1px,
+        transparent 1px,
+        transparent 10%
+    );
+    pointer-events: none;
+}
+
+.tactile-slider-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-orange);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+html.time-dark-hour .tactile-slider-fill {
+    background-color: var(--accent-signal);
+    opacity: 0.22;
+}
+
+.tactile-slider-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    width: 14px;
+    margin-left: -7px;
+    background-color: var(--ink-primary);
+    border: 1px solid var(--bg-elevated);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tactile-slider-thumb::after {
+    content: '';
+    width: 2px;
+    height: 14px;
+    background-color: var(--accent-orange);
+}
+
+html.time-dark-hour .tactile-slider-thumb::after {
+    background-color: var(--accent-signal);
+}
+
+/* Artifact Index Row Hover & Active States */
+.artifact-row {
+    position: relative;
+    transition: background-color 0.18s ease, padding-left 0.2s ease;
+}
+
+.artifact-row:hover {
+    background-color: var(--bg-secondary);
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--accent-p3);
+}
+
+/* Floating Spring-Physics Preview Card (Desktop Pointer Only) */
+#floating-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 288px;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    transform: translate3d(-999px, -999px, 0) scale(0.94);
+    transition: opacity 0.18s ease;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--ink-primary);
+    box-shadow: 6px 6px 0 var(--accent-orange);
+}
+
+html.time-dark-hour #floating-preview {
+    border-color: var(--accent-signal);
+    box-shadow: 6px 6px 0 rgba(0, 230, 118, 0.35);
+}
+
+#floating-preview.is-visible {
+    opacity: 1;
+}
+
+/* Kinetic Marquee Track */
+.marquee-viewport {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: inline-flex;
+    will-change: transform;
+}
+
+/* Subtle Architectural Crosshair Markers */
+.crosshair-corner {
+    position: relative;
+}
+
+.crosshair-corner::before {
+    content: '+';
+    position: absolute;
+    top: -9px;
+    left: -5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink-muted);
+    pointer-events: none;
+    z-index: 10;
+}

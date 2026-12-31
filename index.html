@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEVEN WILBERT RAFAEL // SWR-04 — Informatics Researcher &amp; Creative Technologist</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for Responsive Structural Grid -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body>
+  <!-- STICKY TOP TELEMETRY & HARDWARE CONTROL HEADER-->
+  <header class="sticky top-0 z-50 w-full surface-primary backdrop-blur-sm hairline-b">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-start gap-2 sm:gap-3 h-12 sm:h-14 px-3 sm:px-6">
+
+      <!-- Widget Fase Bulan & Jam Persona 3 (dipindah ke kiri) -->
+      <div class="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-ink-sec pr-2 whitespace-nowrap">
+        <svg id="moon-phase-icon" class="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M10.5 1.8A6.5 6.5 0 1 0 14.2 11a5.2 5.2 0 0 1-3.7-9.2Z" />
+        </svg>
+        <span id="p3-hour-readout">23:59 // DAY</span>
+      </div>
+
+      <!-- Tombol SFX -->
+      <button
+        id="sfx-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        class="hw-btn px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+      >
+        <span id="sfx-led" class="hw-led"></span>
+        <span id="sfx-label">SFX: OFF</span>
+      </button>
+
+      <!-- Tombol Toggle DAY / DARK HOUR -->
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        class="hw-btn px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+      >
+        <span id="theme-led" class="hw-led on-signal"></span>
+        <span id="theme-label">DAY</span>
+      </button>
+
+    </div>
+  </header>
+  <!-- ===================================================================== -->
+  <!-- SECTION 01: HERO INTERACTIVE SPRING-MESH & PARTICLE PHYSICS CANVAS    -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative w-full min-h-[86vh] sm:min-h-[90vh] flex flex-col justify-between hairline-b overflow-hidden">
+    
+    <!-- Full-Bleed Interactive Physics Canvas -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Top Technical Metadata Strip (Pointer Events Pass Through to Canvas) -->
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pointer-events-none">
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-ink-sec">
+        <div class="surface-primary/85 backdrop-blur-xs px-2.5 py-1 hairline-all">
+          [SEC.01 // PERSONAL TELEMETRY] &mdash; UNIVERSITAS BUNDA MULIA &bull; INFORMATICS
+        </div>
+        <div class="surface-primary/85 backdrop-blur-xs px-2.5 py-1 hairline-all hidden sm:block">
+          POINTER: ATTRACT/REPEL &bull; CLICK/TAP: RADIAL SHOCKWAVE
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Asymmetric Brutalist Editorial Typography -->
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-3 sm:px-6 my-auto py-10 sm:py-14 pointer-events-none">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-orange font-semibold mb-3 sm:mb-4">
+            // CREATIVE TECHNOLOGIST, INFORMATICS RESEARCHER &amp; VISUAL SYSTEMS DESIGNER
+          </p>
+          <h1 class="hero-headline uppercase text-ink">
+            STEVEN<br />
+            WILBERT<br />
+            <span class="text-signal">RAFAEL</span>
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 surface-primary/90 backdrop-blur-xs p-4 sm:p-5 hairline-all pointer-events-auto space-y-3">
+          <div class="flex items-center justify-between font-mono text-[10px] text-ink-muted uppercase">
+            <span>DOSSIER // SWR-2026</span>
+            <span class="flex items-center gap-1.5 text-signal font-semibold">
+              <span class="hw-led on-signal"></span>
+              <span>OPEN FOR COLLAB / THESIS</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-sec leading-relaxed">
+            Informatics undergraduate at Universitas Bunda Mulia specializing in Graph Neural Networks for blockchain anomaly detection, Creative Direction at Hima Bios Informatika, custom Linux engineering, and interactive web/game systems.
+          </p>
+          <div class="grid grid-cols-2 gap-2 pt-2 hairline-t font-mono text-[11px]">
+            <div>
+              <span class="text-ink-muted block text-[10px]">BASE // COORD</span>
+              <span class="text-ink font-semibold">JAKARTA, ID</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Physical Hardware Mode Selector Bar -->
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-3 sm:px-6 pb-5 sm:pb-8">
+      <div class="surface-primary/95 backdrop-blur-sm p-2.5 sm:p-3 hairline-all flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+
+        <!-- Shockwave Trigger & Jump Action -->
+        <div class="flex items-center gap-2">
+          <button
+            id="trigger-shockwave-btn"
+            type="button"
+            class="hw-btn flex-1 sm:flex-initial px-4 py-2.5 text-[11px] sm:text-xs font-bold tracking-wider uppercase flex items-center justify-left gap-2 cursor-pointer"
+          >
+            <span class="hw-led on-signal"></span>
+            <span>SHOCKWAVE</span>
+          </button>
+          <a
+            href="#profile"
+            class="hw-btn px-3.5 py-2.5 text-[11px] sm:text-xs font-semibold uppercase text-center"
+          >
+            PROFILE &darr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: VELOCITY-SKEWED KINETIC MARQUEE DIVIDER -->
+  <div class="w-full hairline-b py-3 sm:py-3.5  select-none" aria-hidden="true">
+    <div class="marquee-viewport">
+      <div id="kinetic-marquee-track" class="marquee-track font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase text-ink">
+        <span class="mx-4">PYTHON</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <span class="mx-4">GRAPHIC DESIGNER</span>
+        <span class="text-signal mx-2">&#9632;</span>        
+        <span class="mx-4">C#</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <span class="mx-4">DATA ANALYSYS</span>
+        <span class="text-signal mx-2">&#9632;</span>
+        <span class="mx-4">UI/UX DESIGNER</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <span class="mx-4">AI ENGINEERING</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <!-- Duplicated Segment for Seamless Infinite Loop -->
+        <span class="mx-4">PYTHON</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <span class="mx-4">GRAPHIC DESIGNER</span>
+        <span class="text-signal mx-2">&#9632;</span>     
+        <span class="mx-4">GODOT ENGINE &amp; C#</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <span class="mx-4">DATA ANALYSYS</span>
+        <span class="text-signal mx-2">&#9632;</span>
+        <span class="mx-4">UI/UX DESIGNER</span>
+        <span class="text-orange mx-2">&#9632;</span>
+        <span class="mx-4">AI ENGINEERING</span>
+        <span class="text-orange mx-2">&#9632;</span>
+      </div>
+    </div>
+  </div>
+  <!-- SECTION 02B: PERSONAL PROFILE & CAPABILITIES MATRIX (ABOUT & STACK)   -->
+  <section id="profile" class="w-full hairline-b surface-primary">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-10">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 hairline-b">
+        <div>
+          <div class="font-mono text-xs text-orange font-semibold mb-2">[SEC.02 // PROFILE &amp; CAPABILITIES MATRIX]</div>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight uppercase">
+            DISCIPLINES &amp; ARCHITECTURE
+          </h2>
+        </div>
+        <p class="font-mono text-xs sm:text-sm text-ink-sec max-w-md">
+          BRIDGING GRAPH-BASED DEEP LEARNING RESEARCH, VISUAL IDENTITY SYSTEMS, AND LOW-LEVEL SYSTEMS ENGINEERING.
+        </p>
+      </div>
+
+      <!-- 1px Swiss-Grid Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 hairline-l hairline-r hairline-b">
+        
+        <!-- Module A: Academic & Research Focus -->
+        <div class="lg:col-span-6 p-5 sm:p-8 hairline-b lg:border-b-0 lg:hairline-r surface-elevated flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-orange font-bold">[01 // ACADEMIC &amp; RESEARCH]</span>
+              <span class="px-2 py-0.5 hairline-all surface-secondary text-ink-sec">UBM &bull; JAKARTA</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight uppercase text-ink">
+              INFORMATICS UNDERGRADUATE &amp;   
+            </h3>
+            <p class="text-sm sm:text-base text-ink-sec leading-relaxed">
+              Pursuing a Bachelor of Informatics at <strong>Universitas Bunda Mulia (UBM)</strong>. My undergraduate thesis investigates <strong>Deep Learning and Graph Neural Networks (GNNs)</strong> for detecting complex cryptocurrency microtransaction anomalies and structural digital smurfing topologies across blockchain ledgers.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 hairline-t font-mono text-xs">
+            <div class="p-3 surface-secondary hairline-all">
+              <div class="text-[10px] text-ink-muted">THESIS FOCUS</div>
+              <div class="font-bold text-ink mt-0.5">GNN-AML TOPOLOGY</div>
+            </div>
+            <div class="p-3 surface-secondary hairline-all">
+              <div class="text-[10px] text-ink-muted">ARCHITECTURE</div>
+              <div class="font-bold text-signal mt-0.5">ZACHMAN EAP &amp; AI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module B: Leadership & Creative Direction -->
+        <div class="lg:col-span-6 p-5 sm:p-8 surface-elevated flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-orange font-bold">[02 // LEADERSHIP &amp; VISUAL SYSTEMS]</span>
+              <span class="px-2 py-0.5 hairline-all surface-secondary text-ink-sec">HIMA BIOS</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight uppercase text-ink">
+              CREATIVE DIRECTION &amp; BRANDING LEAD
+            </h3>
+            <p class="text-sm sm:text-base text-ink-sec leading-relaxed">
+              Leading visual identity and creative direction for <strong>Hima Bios Informatika</strong> at Universitas Bunda Mulia. Responsible for designing the organization’s official mascot, modular social media design systems, and cohesive visual language across technical seminars and campus events.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-4 hairline-t font-mono text-xs">
+            <div class="p-3 surface-secondary hairline-all">
+              <div class="text-[10px] text-ink-muted">BRAND SYSTEM</div>
+              <div class="font-bold text-ink mt-0.5">MASCOT &amp; GRID UI</div>
+            </div>
+            <div class="p-3 surface-secondary hairline-all">
+              <div class="text-[10px] text-ink-muted">DESIGN SUITE</div>
+              <div class="font-bold text-signal mt-0.5">FIGMA &amp; CANVA PRO</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Technical Toolchain Row (3-Column 1px Matrix) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 hairline-l hairline-r hairline-b surface-secondary">
+        <!-- Stack 01 -->
+        <div class="p-5 sm:p-6 hairline-b md:border-b-0 md:hairline-r space-y-3">
+          <div class="font-mono text-xs font-bold text-ink flex items-center justify-between">
+            <span>[STACK.A // AI &amp; DATA]</span>
+            <span class="text-orange">PYTORCH</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">PYTHON</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">PYTORCH GEOMETRIC</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">GRAPH NEURAL NETWORKS</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">NETWORKX / PANDAS</span>
+          </div>
+        </div>
+
+        <!-- Stack 02 -->
+        <div class="p-5 sm:p-6 hairline-b md:border-b-0 md:hairline-r space-y-3">
+          <div class="font-mono text-xs font-bold text-ink flex items-center justify-between">
+            <span>[STACK.B // FULL-STACK &amp; GAME]</span>
+            <span class="text-orange">RUNTIME</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">BUN &amp; ELYSIAJS</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">TYPESCRIPT / JS</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">GODOT 4 / GDSCRIPT</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">C# (.NET)</span>
+          </div>
+        </div>
+
+        <!-- Stack 03 -->
+        <div class="p-5 sm:p-6 space-y-3">
+          <div class="font-mono text-xs font-bold text-ink flex items-center justify-between">
+            <span>[STACK.C // LINUX &amp; DESIGN]</span>
+            <span class="text-signal">SYSTEMS</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">LUBUNTU / CUBIC ISO</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">GRUB KERNEL TUNING</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">FIGMA SYSTEMS</span>
+            <span class="px-2.5 py-1 surface-elevated hairline-all text-ink">CANVA BRANDING</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- SECTION 03: SELECTED WORKS / ARTIFACT INDEX & SPRING PREVIEW-->
+  <section id="artifacts" class="w-full hairline-b">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-14 sm:py-20">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 hairline-b">
+        <div>
+          <div class="font-mono text-xs text-orange font-semibold mb-2">[SEC.03 // SELECTED WORKS &amp; ARTIFACT INDEX]</div>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight uppercase">
+            PAPER & REPOSITORY
+          </h2>
+        </div>
+        <p class="font-mono text-xs sm:text-sm text-ink-sec max-w-md">
+          HOVER ROW FOR LIVE SPRING-PHYSICS PREVIEW &bull; CLICK ANY ENTRY TO EXPAND TECHNICAL DOSSIER.
+        </p>
+      </div>
+
+      <!-- Numbered Interactive Index Table -->
+      <div id="artifact-list" class="divide-y divide-[var(--border-hairline)] hairline-b">
+        
+        <!--Artifact 01
+        <div class="artifact-item" data-artifact-index="0">
+          <button
+            type="button"
+            class="artifact-row w-full text-left py-6 sm:py-8 px-2 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer focus:outline-none"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4 sm:gap-8">
+              <span class="font-mono text-sm sm:text-base font-bold text-orange">01</span>
+              <div>
+                <h3 class="text-xl sm:text-3xl font-bold tracking-tight uppercase text-ink">
+                  GNN-AML // CRYPTO ANOMALY DETECTION
+                </h3>
+                <p class="font-mono text-xs text-ink-sec mt-1">
+                  THESIS RESEARCH &bull; GRAPH NEURAL NETWORKS FOR DIGITAL SMURFING DETECTION
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-4 sm:gap-8 pl-8 md:pl-0 font-mono text-xs">
+              <span class="px-2.5 py-1 hairline-all surface-elevated text-ink-sec">PYTORCH GEOMETRIC</span>
+              <span class="artifact-expand-tag text-ink font-bold">[+ INSPECT]</span>
+            </div>
+          </button> -->
+
+          <!-- Inline Inspection Drawer 
+          <div class="artifact-drawer hidden px-3 sm:px-6 pb-8 pt-2 surface-secondary hairline-t">
+            <div class="grid grid-cols-  lg:grid-cols-12 gap-6 items-center pt-4">
+              <div class="lg:col-span-5">
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                <div class="font-mono text-xs text-orange font-semibold">// UNDERGRADUATE THESIS SPECIFICATION</div>
+                <p class="text-sm sm:text-base text-ink-sec leading-relaxed">
+                  Constructs directed multi-relational transaction graphs from blockchain ledgers to uncover high-frequency microtransaction splitting ("digital smurfing") using message-passing Graph Neural Networks.
+                </p>
+                <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">MODEL</div>
+                    <div class="font-bold text-ink mt-0.5">GAT / SAGE</div>
+                  </div>
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">DOMAIN</div>
+                    <div class="font-bold text-ink mt-0.5">BLOCKCHAIN AML</div>
+                  </div>
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">STACK</div>
+                    <div class="font-bold text-signal mt-0.5">PYTHON / PYG</div>
+                  </div>
+                </div>
+                <div class="pt-1">
+                  <button type="button" class="drawer-pulse-btn hw-btn px-4 py-2 text-xs font-semibold uppercase cursor-pointer" data-pulse-index="0">
+                    [TRACE ANOMALY SUBGRAPH]
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- Artifact 02 
+        <div class="artifact-item" data-artifact-index="1">
+          <button
+            type="button"
+            class="artifact-row w-full text-left py-6 sm:py-8 px-2 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer focus:outline-none"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4 sm:gap-8">
+              <span class="font-mono text-sm sm:text-base font-bold text-orange">02</span>
+              <div>
+                <h3 class="text-xl sm:text-3xl font-bold tracking-tight uppercase text-ink">
+                  HIMA BIOS // VISUAL IDENTITY &amp; BRAND SYSTEM
+                </h3>
+                <p class="font-mono text-xs text-ink-sec mt-1">
+                  CREATIVE DIRECTION &bull; MASCOT DESIGN &amp; MODULAR EDITORIAL GRID
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-4 sm:gap-8 pl-8 md:pl-0 font-mono text-xs">
+              <span class="px-2.5 py-1 hairline-all surface-elevated text-ink-sec">FIGMA &bull; CANVA</span>
+              <span class="artifact-expand-tag text-ink font-bold">[+ INSPECT]</span>
+            </div>
+          </button>-->
+
+          <!-- Inline Inspection Drawer
+          <div class="artifact-drawer hidden px-3 sm:px-6 pb-8 pt-2 surface-secondary hairline-t">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-4">
+              <div class="lg:col-span-5">
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                <div class="font-mono text-xs text-orange font-semibold">// CREATIVE DIRECTION &amp; BRANDING LEAD</div>
+                <p class="text-sm sm:text-base text-ink-sec leading-relaxed">
+                  Architected the complete visual identity for Himpunan Mahasiswa Bios Informatika UBM, encompassing original mascot character design, reusable Figma component kits, and event visual direction.
+                </p>
+                <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">ROLE</div>
+                    <div class="font-bold text-ink mt-0.5">CREATIVE LEAD</div>
+                  </div>
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">ASSETS</div>
+                    <div class="font-bold text-ink mt-0.5">MASCOT + KIT</div>
+                  </div>
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">TOOLS</div>
+                    <div class="font-bold text-signal mt-0.5">FIGMA / CANVA</div>
+                  </div>
+                </div>
+                <div class="pt-1">
+                  <button type="button" class="drawer-pulse-btn hw-btn px-4 py-2 text-xs font-semibold uppercase cursor-pointer" data-pulse-index="1">
+                    [CYCLE BRAND GRID MODULES]
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+          <!-- Inline Inspection Drawer 
+          <div class="artifact-drawer hidden px-3 sm:px-6 pb-8 pt-2 surface-secondary hairline-t">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-4">
+              <div class="lg:col-span-5">
+                <div class="hairline-all surface-elevated p-2">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-ink-muted pb-1.5 mb-1.5 hairline-b">
+                    <span>LIVE_VIEWPORT // KINEMATIC_ENGINE_LOOP</span>
+                    <span class="text-signal">ACTIVE</span>
+                  </div>
+                  <canvas class="drawer-canvas w-full h-44 block" data-drawer-index="4"></canvas>
+                </div>
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                <div class="font-mono text-xs text-orange font-semibold">// INTERACTIVE RUNTIME &amp; API SPECIFICATION</div>
+                <p class="text-sm sm:text-base text-ink-sec leading-relaxed">
+                  Experimental sandbox combining 2D/3D game mechanics in Godot Engine 4 (GDScript &amp; C#) with ultra-low-latency REST/WebSocket microservices powered by Bun and ElysiaJS.
+                </p>
+                <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">GAME ENGINE</div>
+                    <div class="font-bold text-ink mt-0.5">GODOT 4 / C#</div>
+                  </div>
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">BACKEND</div>
+                    <div class="font-bold text-ink mt-0.5">BUN / ELYSIAJS</div>
+                  </div>
+                  <div class="p-3 surface-elevated hairline-all">
+                    <div class="text-ink-muted text-[10px]">PROTOCOL</div>
+                    <div class="font-bold text-signal mt-0.5">REST + WS</div>
+                  </div>
+                </div>
+                <div class="pt-1">
+                  <button type="button" class="drawer-pulse-btn hw-btn px-4 py-2 text-xs font-semibold uppercase cursor-pointer" data-pulse-index="4">
+                    [DISPATCH TEST PAYLOAD]
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>-->
+
+  <!-- Floating Spring-Physics Preview Card (Follows Pointer on Desktop Hover) 
+  <div id="floating-preview" aria-hidden="true">
+    <div class="flex items-center justify-between px-2.5 py-1.5 hairline-b font-mono text-[10px]">
+      <span id="floating-preview-title" class="font-bold text-ink">01 // GNN_SUBGRAPH</span>
+      <span class="text-orange">LIVE_RENDER</span>
+    </div>
+    <canvas id="floating-preview-canvas" width="286" height="168" class="block w-full h-[168px]"></canvas>
+  </div>-->
+  <!-- ===================================================================== -->
+  <!-- ARCHITECTURAL FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="w-full surface-secondary py-8 px-3 sm:px-6 font-mono text-xs text-ink-sec">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-bold text-ink">STEVEN WILBERT RAFAEL // SWR-04</span>
+        <span>&mdash;</span>
+        <span>&copy; 2026 SWR &bull; JAKARTA, ID</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#top" class="hover:text-orange transition-colors">[01. FIELD]</a>
+        <a href="#profile" class="hover:text-orange transition-colors">[02. PROFILE]</a>
+        <a href="#artifacts" class="hover:text-orange transition-colors">[03. WORKS]</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
